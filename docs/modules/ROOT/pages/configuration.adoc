@@ -1,0 +1,44 @@
+= Configuration
+:description: Reference for the reqstool extension settings in VS Code.
+
+Set these in VS Code settings, under *reqstool*, or in `settings.json`.
+
+[cols="2,1,2,3"]
+|===
+| Setting | Type | Default | Description
+
+| `reqstool.serverSource`
+| string
+| `"auto"`
+| Which reqstool runs the server: `auto`, `system` or `managed`. See xref:usage.adoc#choose-a-server[Choose a server].
+
+| `reqstool.serverCommand`
+| array of strings
+| `["reqstool", "lsp"]`
+| Command that starts the server. The extension uses it only when you set it yourself, and then it overrides `reqstool.serverSource`.
+
+| `reqstool.trace.server`
+| string
+| `"off"`
+| Trace the LSP communication: `off`, `messages` or `verbose`.
+
+| `reqstool.startupTimeout`
+| number
+| `5000`
+| Milliseconds to wait when checking whether reqstool is installed. Minimum `1000`.
+
+| `reqstool.symbolLookupDelay`
+| number
+| `500`
+| Milliseconds to wait after opening a file before querying its symbols. Minimum `0`.
+
+| `reqstool.fileWatchPattern`
+| string
+| `"**/{requirements,software_verification_cases,manual_verification_results,reqstool_config}.yml"`
+| Glob pattern for the reqstool YAML files to watch for changes.
+
+| `reqstool.languages`
+| array of strings
+| `["python", "java", "javascript", "typescript", "javascriptreact", "typescriptreact", "yaml"]`
+| Language IDs for which the language client is active.
+|===

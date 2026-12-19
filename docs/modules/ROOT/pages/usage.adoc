@@ -1,0 +1,98 @@
+= Usage
+:description: Open a reqstool workspace in VS Code, choose the server and use the extension commands.
+
+== Open a workspace
+
+Open a folder that contains a `requirements.yml` file. The extension activates and starts the language server. On first activation it asks which reqstool to use.
+
+== Choose a server
+
+The picker offers three options. The choice is stored in the `reqstool.serverSource` setting.
+
+[cols="1,3"]
+|===
+| Option | Behavior
+
+| *Auto* (default)
+| Use the `reqstool` on your `PATH` if there is one. Otherwise install and use a copy managed by the extension.
+
+| *System installed*
+| Always use the `reqstool` on your `PATH`.
+
+| *Packaged with extension*
+| Always use the copy the extension installs into its own virtual environment. This needs `python3` or `python` on your `PATH` for the one-time install.
+|===
+
+To change the choice later, run *reqstool: Select Server Source* from the Command Palette, then reload the window.
+
+== Use a custom server command
+
+Set `reqstool.serverCommand` when you need full control, for example to use a specific virtual environment. It takes priority over `reqstool.serverSource`, and the managed environment is not used.
+
+The first element is the executable. The rest are arguments. Each command below starts the language server and answers an LSP `initialize` request:
+
+[source,json]
+----
+{
+  "reqstool.serverCommand": ["/home/me/.venv/bin/reqstool", "lsp"]
+}
+----
+
+[source,json]
+----
+{
+  "reqstool.serverCommand": ["python", "-m", "reqstool.command", "lsp"]
+}
+----
+
+[source,json]
+----
+{
+  "reqstool.serverCommand": ["pipx", "run", "reqstool", "lsp"]
+}
+----
+
+To log at debug level, put the global `--log` option before the `lsp` subcommand. To also write the log to a file, add `--log-file` after it:
+
+[source,json]
+----
+{
+  "reqstool.serverCommand": ["reqstool", "--log", "DEBUG", "lsp", "--log-file", "/tmp/reqstool-lsp.log"]
+}
+----
+
+[NOTE]
+====
+`python -m reqstool lsp` does not work: the package has no `__main__` module. Use `python -m reqstool.command lsp`.
+====
+
+== Commands
+
+Run these from the Command Palette.
+
+[cols="1,3"]
+|===
+| Command | Description
+
+| *reqstool: Refresh*
+| Rebuild the project data and republish diagnostics. Use it after changes the file watcher missed.
+
+| *reqstool: Select Server Source*
+| Choose between the system, managed and automatic server.
+|===
+
+*reqstool: Open Details* does not appear in the Command Palette. Run it from the *Open Details* link in a hover, a code lens or the outline.
+
+== Views and snippets
+
+The reqstool icon in the activity bar opens two views: *Outline* and *Details*. *Outline* lists the requirements of the whole project or of the current file. *Details* shows the item you opened from a hover, code lens or the outline.
+
+In a YAML file, type `Requirement`, `SVC` or `MVR` and accept the completion to insert an empty block.
+
+== Troubleshooting
+
+*reqstool is not installed or not found*:: Run *reqstool: Select Server Source* and choose *Packaged with extension*, or install reqstool with `pipx install reqstool` and restart VS Code. Run `reqstool --version` in a terminal to check it.
+
+*System reqstool is older than the bundled version*:: Run `pipx upgrade reqstool`, or choose *Packaged with extension*.
+
+*Trace the server*:: Set `reqstool.trace.server` to `verbose`, then open the Output panel and select *reqstool Trace*.
