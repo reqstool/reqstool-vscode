@@ -1,0 +1,25 @@
+= VS Code extension
+:description: The reqstool extension for VS Code shows requirements, SVCs and MVRs next to your code.
+
+The reqstool extension connects VS Code to the xref:reqstool-client::lsp.adoc[reqstool LSP server].
+It shows requirements, software verification cases (SVCs) and manual verification results (MVRs) on the code and YAML files they trace to.
+
+== What you get
+
+* Hover details on annotated identifiers and on requirement, SVC and MVR IDs.
+* Go to definition, outline, diagnostics and completion in YAML files.
+* An activity bar view with the project outline and the details of the selected item.
+* YAML snippets for requirements, SVCs and MVRs.
+
+== Prerequisites
+
+* VS Code 1.150.0 or later, or a compatible editor such as VSCodium.
+* A workspace with a reqstool dataset (`requirements.yml`).
+* Python 3 on your `PATH`, if you let the extension install reqstool for you. Without it, install reqstool yourself.
+
+== Next steps
+
+* xref:installation.adoc[Install the extension].
+* xref:usage.adoc[Choose a server and use the commands].
+* xref:configuration.adoc[Look up the settings].
+* New to reqstool? Start with xref:reqstool::getting-started.adoc[Getting started].

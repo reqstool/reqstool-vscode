@@ -16,3 +16,4 @@ eslint.config.mjs
 **/.vscode-test.*
 renovate.json5
 CONTRIBUTING.md
+docs/**

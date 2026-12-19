@@ -1,0 +1,46 @@
+= Installation
+:description: Install the reqstool extension from the Visual Studio Marketplace, Open VSX or a VSIX file.
+
+== VS Code
+
+Install https://marketplace.visualstudio.com/items?itemName=reqstool.reqstool[reqstool Support] from the Extensions view, or run:
+
+[source,bash]
+----
+code --install-extension reqstool.reqstool
+----
+
+== VSCodium and other open-source editors
+
+These editors use https://open-vsx.org/extension/reqstool/reqstool[Open VSX]. Install from the Extensions view, or run:
+
+[source,bash]
+----
+codium --install-extension reqstool.reqstool
+----
+
+== VSIX file
+
+. Download the `.vsix` file from the https://github.com/reqstool/reqstool-vscode/releases/latest[latest GitHub release].
+. Install it:
++
+[source,bash]
+----
+code --install-extension reqstool-*.vsix
+----
++
+In the VS Code UI, open the Extensions view, choose the `...` menu, then *Install from VSIX...*.
+
+== reqstool
+
+The extension needs the reqstool CLI to start the language server. It can use a copy on your `PATH` or install its own copy into a private virtual environment.
+
+To install reqstool yourself:
+
+[source,bash]
+----
+pipx install reqstool
+reqstool --version
+----
+
+Restart VS Code after you install it. See xref:usage.adoc#choose-a-server[Choose a server] for how the extension picks between the two.

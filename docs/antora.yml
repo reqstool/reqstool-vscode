@@ -1,0 +1,6 @@
+name: reqstool-vscode
+title: VS Code extension
+version: ~
+
+nav:
+  - modules/ROOT/nav.adoc
