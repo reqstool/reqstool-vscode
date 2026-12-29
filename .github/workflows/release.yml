@@ -129,7 +129,7 @@ jobs:
   promote:
     needs: [prepare, assets, publish-to-marketplaces]
     if: ${{ !inputs.dry-run && !cancelled() && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}
-    uses: reqstool/.github/.github/workflows/common-release-promote.yml@98291da0facf18c317b452b4eec524c0652b410e # 1.4.0
+    uses: reqstool/.github/.github/workflows/common-release-finalize.yml@98291da0facf18c317b452b4eec524c0652b410e # 1.4.0
     permissions:
       contents: write
     with:
